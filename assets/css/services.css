@@ -1,0 +1,219 @@
+/* ==========================================================================
+   Services page (page-services.php): customised plans + calculator
+   Hero styles are shared from about.css (.about-hero).
+   ========================================================================== */
+
+.services-content > .wp-block-group {
+	max-width: 1240px;
+	margin: 0 auto;
+	padding: clamp(40px, 6vw, 80px) 24px 0;
+}
+.services-content h2 {
+	margin: 0 0 16px;
+	font-size: clamp(28px, 3.4vw, 46px);
+	line-height: 1.12;
+	letter-spacing: -.04em;
+}
+.services-content p { margin: 0 0 16px; font-size: 17px; line-height: 1.7; color: var(--text); }
+
+/* ---------- Intro ---------- */
+.services-intro { text-align: center; }
+.services-intro p:not(.services-eyebrow) { max-width: 720px; margin-left: auto; margin-right: auto; }
+.services-eyebrow {
+	display: inline-block;
+	padding: 6px 16px;
+	border-radius: 30px;
+	background: rgba(181, 96, 42, .1);
+	color: var(--orange) !important;
+	font-size: 13px !important;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+}
+
+/* ---------- Plan cards ---------- */
+.services-plans .wp-block-columns { gap: 28px; align-items: stretch; margin: 0; }
+.plan-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	padding: 34px 30px 30px;
+	background: #fff;
+	border: 1px solid var(--line);
+	border-radius: 22px;
+	transition: transform .3s, box-shadow .3s;
+}
+.plan-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(31, 24, 19, .1); }
+
+.plan-badge {
+	align-self: flex-start;
+	padding: 5px 14px;
+	border-radius: 20px;
+	background: var(--soft);
+	color: var(--ink) !important;
+	font-size: 13px !important;
+	font-weight: 700;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+}
+.plan-card h3 { margin: 6px 0 4px; font-size: 26px; letter-spacing: -.03em; }
+.plan-price { color: var(--muted) !important; font-size: 15px !important; }
+.plan-price strong {
+	display: block;
+	color: var(--orange);
+	font-size: clamp(38px, 4vw, 52px);
+	line-height: 1.1;
+	letter-spacing: -.05em;
+}
+
+.plan-card ul { flex: 1; margin: 10px 0 26px; padding: 22px 0 0; border-top: 1px dashed var(--line); list-style: none; }
+.plan-card li { position: relative; padding: 0 0 12px 30px; font-size: 15px; line-height: 1.5; }
+.plan-card li::before {
+	content: "✓";
+	position: absolute;
+	left: 0; top: 1px;
+	width: 20px; height: 20px;
+	display: grid; place-items: center;
+	border-radius: 50%;
+	background: rgba(181, 96, 42, .12);
+	color: var(--orange);
+	font-size: 11px;
+	font-weight: 700;
+}
+
+/* Featured (Express) */
+.plan-featured { background: var(--ink); border-color: var(--ink); color: #fff; }
+.plan-featured h3, .plan-featured li { color: #fff; }
+.plan-featured .plan-badge { background: var(--orange); color: #fff !important; }
+.plan-featured .plan-price { color: #cbbfb2 !important; }
+.plan-featured ul { border-top-color: #3a3029; }
+.plan-featured li::before { background: var(--orange); color: #fff; }
+
+/* Buttons (block buttons inside the editor content) */
+.services-content .wp-block-buttons { margin-top: auto; }
+.services-content .wp-block-button { width: 100%; }
+.services-content .wp-block-button__link {
+	display: block;
+	width: 100%;
+	padding: 15px 24px;
+	border: 2px solid var(--ink);
+	border-radius: 40px;
+	background: var(--ink);
+	color: #fff;
+	font-size: 15px;
+	font-weight: 600;
+	text-align: center;
+	text-decoration: none;
+	transition: .3s;
+}
+.services-content .wp-block-button__link:hover { background: var(--orange); border-color: var(--orange); color: #fff; }
+.plan-featured .wp-block-button__link { background: var(--orange); border-color: var(--orange); }
+.plan-featured .wp-block-button__link:hover { background: #fff; border-color: #fff; color: var(--ink); }
+
+/* ---------- Price example table ---------- */
+.services-example { text-align: center; }
+.plan-table { margin: 24px auto 16px; max-width: 900px; overflow-x: auto; }
+.plan-table table {
+	width: 100%;
+	min-width: 520px;
+	border-collapse: separate;
+	border-spacing: 0;
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	overflow: hidden;
+	text-align: left;
+}
+.plan-table th, .plan-table td { padding: 16px 20px; border: 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.plan-table thead th { background: var(--ink); color: #fff; font-weight: 600; }
+.plan-table tbody tr:last-child td { border-bottom: 0; }
+.plan-table tbody tr:nth-child(2) { background: rgba(181, 96, 42, .06); }
+.plan-table td:last-child { font-weight: 700; color: var(--ink); }
+.services-note { max-width: 720px; margin: 0 auto !important; color: var(--muted) !important; font-size: 14px !important; }
+
+/* ---------- Calculator ---------- */
+.plan-calculator { max-width: 1240px; margin: 0 auto; padding: clamp(40px, 6vw, 80px) 24px clamp(50px, 7vw, 100px); }
+.calc-box {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+	gap: clamp(24px, 4vw, 60px);
+	align-items: center;
+	padding: clamp(26px, 4vw, 50px);
+	background: linear-gradient(135deg, #fbf6f0 0%, #f1e6da 100%);
+	border-radius: 26px;
+}
+.calc-text h2 { margin: 0 0 10px; font-size: clamp(26px, 3vw, 38px); letter-spacing: -.04em; }
+.calc-text p { margin: 0 0 22px; color: var(--text); }
+.calc-text label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 700; }
+.calc-text input {
+	width: 100%;
+	max-width: 320px;
+	padding: 15px 20px;
+	border: 2px solid var(--line);
+	border-radius: 40px;
+	background: #fff;
+	font: inherit;
+	font-size: 18px;
+	font-weight: 600;
+	outline: none;
+	transition: border-color .25s;
+}
+.calc-text input:focus { border-color: var(--orange); }
+
+.calc-results { display: grid; gap: 12px; }
+.calc-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 18px 22px;
+	background: #fff;
+	border-radius: 16px;
+	box-shadow: 0 6px 20px rgba(60, 40, 25, .06);
+}
+.calc-row strong { display: block; font-size: 17px; }
+.calc-row span { font-size: 13px; color: var(--muted); }
+.calc-total { font-size: clamp(20px, 2.2vw, 26px); font-weight: 750; letter-spacing: -.03em; white-space: nowrap; }
+.calc-row.is-featured { background: var(--ink); color: #fff; }
+.calc-row.is-featured span { color: #cbbfb2; }
+.calc-row.is-featured .calc-total { color: var(--orange); }
+
+.calc-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+.calc-btn {
+	display: inline-block;
+	padding: 16px 32px;
+	border: 2px solid var(--ink);
+	border-radius: 40px;
+	background: var(--ink);
+	color: #fff;
+	font-size: 15px;
+	font-weight: 600;
+	text-decoration: none;
+	transition: .3s;
+}
+.calc-btn:hover { background: var(--orange); border-color: var(--orange); color: #fff; }
+.calc-btn.is-outline { background: transparent; color: var(--ink); }
+.calc-btn.is-outline:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1000px) {
+	.services-plans .wp-block-columns { flex-wrap: wrap !important; }
+	.services-plans .plan-card { flex-basis: calc(50% - 14px) !important; }
+	.services-plans .plan-featured { order: -1; flex-basis: 100% !important; }
+	.calc-box { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 781px) {
+	.services-plans .plan-card { flex-basis: 100% !important; }
+}
+
+@media (max-width: 480px) {
+	.services-content > .wp-block-group, .plan-calculator { padding-left: 18px; padding-right: 18px; }
+	.services-content p { font-size: 16px; }
+	.plan-card { padding: 28px 22px 24px; }
+	.calc-row { padding: 16px; }
+	.calc-text input { max-width: none; }
+	.calc-cta { flex-direction: column; }
+	.calc-btn { text-align: center; }
+}

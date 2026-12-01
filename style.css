@@ -1,0 +1,16 @@
+/*
+Theme Name: Zaltyx
+Description: E-Commerce
+Author: Ashhad
+Version: 1.2
+*/
+
+/*
+ * Theme styles live in /assets/css and are loaded in the <head> by
+ * functions.php (zaltyx_assets):
+ *   main.css      – every page (header, footer, layout, archives, taxonomy links)
+ *   home.css      – landing page (index.php)
+ *   contact.css   – "contact" page template
+ *   products.css  – "Products" page template (products.php)
+ *   404.css       – 404 page
+ */

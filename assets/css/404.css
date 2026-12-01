@@ -1,0 +1,53 @@
+/* ==========================================================================
+   404 page
+   ========================================================================== */
+
+.error-section {
+	min-height: 70vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	padding: 60px 20px;
+	background: var(--bg);
+}
+.error-container { max-width: 650px; width: 100%; }
+
+.error-image { width: 200px; margin: 0 auto 25px; }
+.error-image img { width: 100%; display: block; }
+
+.error-number {
+	font-size: clamp(90px, 18vw, 150px);
+	font-weight: 800;
+	color: var(--orange);
+	line-height: 1;
+	letter-spacing: -.05em;
+	margin-bottom: 20px;
+}
+
+.error-container h1 { font-size: clamp(26px, 4vw, 36px); margin: 0 0 15px; }
+.error-container > p { font-size: 17px; color: var(--muted); line-height: 1.7; margin: 0 0 30px; }
+
+.home-btn {
+	display: inline-block;
+	padding: 15px 35px;
+	background: var(--ink);
+	color: #fff;
+	text-decoration: none;
+	border-radius: 40px;
+	font-size: 16px;
+	transition: .3s;
+}
+.home-btn:hover { background: var(--orange); color: #fff; transform: translateY(-3px); }
+
+.error-terms { margin-top: 35px; }
+.error-terms p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.error-terms .term-chips { justify-content: center; }
+
+.back-link { display: block; margin-top: 25px; color: var(--muted); text-decoration: none; font-size: 14px; }
+.back-link:hover { color: var(--orange); }
+
+@media (max-width: 600px) {
+	.error-image { width: 150px; }
+	.error-container > p { font-size: 15px; }
+}

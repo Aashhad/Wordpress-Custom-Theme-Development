@@ -1,0 +1,188 @@
+/* ==========================================================================
+   Sidebar widgets (Appearance → Widgets → Sidebar Location)
+   ========================================================================== */
+
+/* Custom card widgets bring their own box */
+.widget:has(> .zx-widget) { padding: 0; border: 0; background: none; }
+
+.zx-widget {
+	position: relative;
+	padding: 26px 24px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: #fff;
+	overflow: hidden;
+}
+.zx-widget h3,
+.zx-latest h3 { margin: 0 0 12px; font-size: 19px; line-height: 1.25; letter-spacing: -.02em; }
+.zx-widget p { margin: 0 0 14px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+
+.zx-tag {
+	display: inline-block;
+	margin-bottom: 12px;
+	padding: 4px 12px;
+	border-radius: 20px;
+	background: var(--orange);
+	color: #fff;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+}
+
+/* Shared widget button */
+.widget .zx-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+	width: 100%;
+	padding: 12px 12px 12px 20px;
+	border-radius: 40px;
+	background: var(--ink);
+	color: #fff;
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+	transition: background .3s, transform .3s;
+}
+.widget .zx-btn span {
+	width: 28px; height: 28px;
+	display: grid; place-items: center;
+	border-radius: 50%;
+	background: var(--orange);
+	font-size: 18px;
+	transition: transform .3s;
+}
+.widget .zx-btn:hover { background: var(--orange); color: #fff; }
+.widget .zx-btn:hover span { background: var(--ink); transform: translateX(4px); }
+.widget .zx-btn-light { background: #fff; color: var(--ink); }
+.widget .zx-btn-light:hover { color: #fff; }
+
+/* ---------- Search ---------- */
+.zx-search .wp-block-search__inside-wrapper {
+	display: flex;
+	padding: 5px;
+	border: 1px solid var(--line);
+	border-radius: 40px;
+	background: #fff;
+	transition: border-color .3s, box-shadow .3s;
+}
+.zx-search .wp-block-search__inside-wrapper:focus-within { border-color: var(--orange); box-shadow: 0 0 0 4px rgba(181, 96, 42, .12); }
+.widget .zx-search input.wp-block-search__input {
+	flex: 1;
+	min-width: 0;
+	padding: 10px 14px;
+	border: 0;
+	border-radius: 40px;
+	background: transparent;
+	font: inherit;
+	font-size: 14px;
+	outline: none;
+}
+.zx-search .wp-block-search__button {
+	margin: 0;
+	padding: 10px 18px;
+	border: 0;
+	border-radius: 40px;
+	background: var(--ink);
+	color: #fff;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background .3s;
+}
+.zx-search .wp-block-search__button:hover { background: var(--orange); }
+
+/* ---------- Plans ---------- */
+.zx-plans {
+	border: 0;
+	color: #fff;
+	background: linear-gradient(135deg, #1f1813 0%, #3a2a24 50%, #1f1813 100%);
+	background-size: 220% 220%;
+}
+.zx-plans h3 { color: #fff; }
+.zx-plans ul { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 8px; }
+.zx-plans li {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px 14px;
+	border: 0;
+	border-radius: 10px;
+	background: rgba(255, 255, 255, .07);
+	font-size: 14px;
+	transition: background .3s, transform .3s;
+}
+.zx-plans li:hover { background: rgba(255, 255, 255, .14); transform: translateX(4px); }
+.zx-plans li span { color: #cbbfb2; }
+.zx-plans li.is-hot { background: var(--orange); }
+.zx-plans li.is-hot span { color: #fff; font-weight: 700; }
+.zx-plans .zx-btn { background: #fff; color: var(--ink); }
+.zx-plans .zx-btn:hover { background: var(--orange); color: #fff; }
+
+/* ---------- Store ---------- */
+.zx-store { background: linear-gradient(135deg, #fbf6f0 0%, #f1e6da 100%); }
+.zx-store-icon {
+	width: 52px; height: 52px;
+	display: grid; place-items: center;
+	margin-bottom: 14px;
+	border-radius: 50%;
+	background: #fff;
+	font-size: 24px;
+	box-shadow: 0 8px 20px rgba(60, 40, 25, .12);
+}
+.zx-store p { color: var(--text); }
+.zx-hours { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.zx-dot { position: relative; width: 10px; height: 10px; flex-shrink: 0; border-radius: 50%; background: #22c55e; }
+
+/* ---------- Latest posts ---------- */
+.widget:has(> .zx-latest) { background: #fff; }
+.zx-latest .wp-block-latest-posts { margin: 0; padding: 0; }
+.zx-latest .wp-block-latest-posts li {
+	padding: 12px 0 12px 16px;
+	border-bottom: 1px dashed var(--line);
+	border-left: 2px solid transparent;
+	transition: border-color .3s, padding .3s, background .3s;
+}
+.zx-latest .wp-block-latest-posts li:last-child { border-bottom: 0; }
+.zx-latest .wp-block-latest-posts li:hover { padding-left: 22px; border-left-color: var(--orange); }
+.zx-latest .wp-block-latest-posts__post-title { display: block; font-weight: 600; line-height: 1.35; }
+.zx-latest .wp-block-latest-posts__post-date { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); }
+
+/* ---------- Help ---------- */
+.zx-contact-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 10px;
+	color: var(--ink) !important;
+	font-size: 14px;
+	font-weight: 600;
+}
+.zx-contact-row span {
+	width: 36px; height: 36px;
+	display: grid; place-items: center;
+	flex-shrink: 0;
+	border-radius: 50%;
+	background: var(--soft);
+	transition: background .3s, transform .3s;
+}
+.zx-contact-row:hover span { background: var(--orange); transform: rotate(-12deg) scale(1.08); }
+.zx-help .zx-btn { margin-top: 8px; }
+
+/* ---------- Social ---------- */
+.zx-social-icons { display: flex; gap: 10px; }
+.zx-social-icons a {
+	width: 44px; height: 44px;
+	display: grid; place-items: center;
+	border-radius: 50%;
+	background: var(--ink);
+	color: #fff !important;
+	font-weight: 700;
+	transition: background .3s, transform .4s cubic-bezier(.34, 1.56, .64, 1);
+}
+.zx-social-icons a:hover { background: var(--orange); transform: translateY(-5px) rotate(360deg); }
+
+/* ---------- Sidebar on the home page: card grid ---------- */
+.home-page > .sidebar { align-items: start; }

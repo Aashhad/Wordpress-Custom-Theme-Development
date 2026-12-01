@@ -1,0 +1,236 @@
+/* ==========================================================================
+   About page (page-about.php) — styles the editable blocks of the page
+   ========================================================================== */
+
+/* ---------- Hero ---------- */
+.about-hero {
+	padding: clamp(40px, 6vw, 80px) 0 clamp(40px, 5vw, 70px);
+	background:
+		radial-gradient(ellipse at 85% 20%, rgba(181, 96, 42, .1), transparent 50%),
+		linear-gradient(135deg, #fbf6f0 0%, #f1e6da 100%);
+	border-bottom: 1px solid var(--line);
+}
+.about-hero h1 {
+	margin: 14px 0 14px;
+	font-size: clamp(38px, 6vw, 80px);
+	line-height: 1.05;
+	letter-spacing: -.05em;
+}
+.about-lead { max-width: 720px; margin: 0; font-size: clamp(16px, 1.5vw, 20px); color: var(--text); }
+
+/* ---------- Content wrapper ---------- */
+.about-content { overflow: hidden; }
+.about-content > .wp-block-group {
+	max-width: 1240px;
+	margin: 0 auto;
+	padding: clamp(50px, 7vw, 100px) 24px;
+}
+.about-content h2 {
+	margin: 0 0 18px;
+	font-size: clamp(28px, 3.4vw, 46px);
+	line-height: 1.12;
+	letter-spacing: -.04em;
+}
+.about-content h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.02em; }
+.about-content p { margin: 0 0 16px; font-size: 17px; line-height: 1.75; color: var(--text); }
+.about-content .wp-block-columns { gap: clamp(20px, 3vw, 40px); margin: 0; }
+
+/* ---------- Intro ---------- */
+.about-eyebrow {
+	display: inline-block;
+	padding: 6px 16px;
+	border-radius: 30px;
+	background: rgba(181, 96, 42, .1);
+	color: var(--orange) !important;
+	font-size: 13px !important;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+}
+.about-photo { margin: 0; }
+.about-photo img {
+	display: block;
+	width: 100%;
+	max-height: 560px;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	object-position: center 30%;
+	border-radius: 20px;
+	box-shadow: 0 25px 60px rgba(31, 24, 19, .12);
+}
+
+/* ---------- Stats strip (full-width dark band) ---------- */
+.about-content > .about-stats {
+	max-width: none;
+	padding-top: clamp(40px, 5vw, 60px);
+	padding-bottom: clamp(40px, 5vw, 60px);
+	background: var(--ink);
+}
+.about-stats .wp-block-columns { max-width: 1192px; margin: 0 auto; }
+.about-stats p { margin: 0; color: #cbbfb2; font-size: 15px; text-align: center; }
+.about-stats strong {
+	display: block;
+	margin-bottom: 6px;
+	color: #fff;
+	font-size: clamp(40px, 5vw, 64px);
+	line-height: 1;
+	letter-spacing: -.05em;
+}
+.about-stats .wp-block-column:nth-child(odd) strong { color: var(--orange); }
+
+/* ---------- Cards (world, awards, steps) ---------- */
+.about-world .wp-block-column,
+.about-awards .wp-block-column,
+.about-steps .wp-block-column {
+	padding: 28px;
+	background: #fff;
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	transition: transform .3s, box-shadow .3s;
+}
+.about-world .wp-block-column:hover,
+.about-awards .wp-block-column:hover,
+.about-steps .wp-block-column:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(31, 24, 19, .08); }
+.about-world .wp-block-column p,
+.about-awards .wp-block-column p,
+.about-steps .wp-block-column p { margin: 0; font-size: 15px; color: var(--muted); }
+.about-world > .wp-block-columns,
+.about-awards > .wp-block-columns { margin-top: 30px; }
+
+/* Awards: soft background band */
+.about-content > .about-awards { max-width: none; background: var(--bg); }
+.about-awards > * { max-width: 1192px; margin-left: auto; margin-right: auto; }
+.about-awards .wp-block-column { position: relative; padding-top: 70px; }
+.about-awards .wp-block-column::before {
+	content: "🏆";
+	position: absolute;
+	top: 22px; left: 28px;
+	font-size: 30px;
+}
+.about-awards .award-year {
+	position: absolute;
+	top: 26px; right: 28px;
+	padding: 3px 12px;
+	border-radius: 20px;
+	background: var(--orange);
+	color: #fff !important;
+	font-size: 13px !important;
+	font-weight: 700;
+}
+
+/* ---------- Custom manufacturing ---------- */
+.about-checklist {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px 30px;
+	margin: 26px 0 40px;
+	padding: 0;
+	list-style: none;
+}
+.about-checklist li {
+	position: relative;
+	padding-left: 34px;
+	font-size: 16px;
+	line-height: 1.5;
+}
+.about-checklist li::before {
+	content: "✓";
+	position: absolute;
+	left: 0; top: 0;
+	width: 22px; height: 22px;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background: var(--orange);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+}
+.about-steps .wp-block-column { border-top: 3px solid var(--orange); }
+.about-steps h3 { color: var(--ink); }
+
+/* ---------- Location ---------- */
+.about-content > .about-location { max-width: none; background: linear-gradient(135deg, #fbf6f0 0%, #f1e6da 100%); }
+.about-location > .wp-block-columns { max-width: 1192px; margin: 0 auto; }
+.about-map {
+	position: relative;
+	aspect-ratio: 4 / 3;
+	border-radius: 20px;
+	overflow: hidden;
+	box-shadow: 0 25px 60px rgba(31, 24, 19, .12);
+	background: #eadfd3;
+}
+.about-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.map-link {
+	position: absolute;
+	left: 14px;
+	bottom: 14px;
+	padding: 10px 18px;
+	border-radius: 30px;
+	background: var(--ink);
+	color: #fff !important;
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+	box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+	transition: background .3s;
+}
+.map-link:hover { background: var(--orange); }
+.about-location p a { color: var(--orange); font-weight: 600; }
+
+/* Buttons */
+.about-content .wp-block-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.about-content .wp-block-button__link {
+	display: inline-block;
+	padding: 15px 30px;
+	border: 2px solid var(--ink);
+	border-radius: 40px;
+	background: var(--ink);
+	color: #fff;
+	font-size: 15px;
+	font-weight: 600;
+	text-decoration: none;
+	transition: .3s;
+}
+.about-content .wp-block-button__link:hover { background: var(--orange); border-color: var(--orange); color: #fff; }
+.about-content .is-style-outline .wp-block-button__link { background: transparent; color: var(--ink); }
+.about-content .is-style-outline .wp-block-button__link:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1000px) {
+	.about-world .wp-block-columns,
+	.about-awards .wp-block-columns,
+	.about-steps,
+	.about-stats .wp-block-columns { flex-wrap: wrap !important; }
+	.about-world .wp-block-column,
+	.about-awards .wp-block-column { flex-basis: calc(50% - 20px) !important; }
+	.about-steps .wp-block-column,
+	.about-stats .wp-block-column { flex-basis: calc(50% - 20px) !important; }
+	.about-stats .wp-block-columns { row-gap: 34px; }
+}
+
+/* WordPress stacks columns below 782px; tidy up the spacing */
+@media (max-width: 781px) {
+	.about-content .wp-block-columns { gap: 20px; }
+	.about-intro .wp-block-column:last-child { order: -1; }
+	.about-photo img { aspect-ratio: 16 / 11; max-height: 420px; }
+	.about-world .wp-block-column,
+	.about-awards .wp-block-column,
+	.about-steps .wp-block-column { flex-basis: 100% !important; }
+	.about-stats .wp-block-columns { display: grid !important; grid-template-columns: 1fr 1fr; }
+	.about-checklist { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+	.about-content > .wp-block-group { padding-left: 18px; padding-right: 18px; }
+	.about-content p { font-size: 16px; }
+	.about-world .wp-block-column,
+	.about-awards .wp-block-column,
+	.about-steps .wp-block-column { padding: 22px; }
+	.about-awards .wp-block-column { padding-top: 64px; }
+	.about-content .wp-block-buttons { flex-direction: column; }
+	.about-content .wp-block-button__link { width: 100%; text-align: center; }
+	.about-map { aspect-ratio: 1 / 1; }
+}
