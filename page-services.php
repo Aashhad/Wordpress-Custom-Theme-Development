@@ -33,8 +33,8 @@ $zaltyx_plans = zaltyx_plans();
 				<div class="calc-text">
 					<h2>Calculate your price</h2>
 					<p>Enter the price of the products in your order to see what you pay with each plan.</p>
-					<label for="calc-price">Product price (Rs.)</label>
-					<input id="calc-price" type="number" min="0" step="100" value="5000" inputmode="numeric">
+					<label for="calc-price">Product price ($)</label>
+					<input id="calc-price" type="number" min="0" step="1" value="25" inputmode="decimal">
 				</div>
 				<div class="calc-results">
 					<?php foreach ( $zaltyx_plans as $zaltyx_key => $zaltyx_plan ) : ?>
@@ -65,8 +65,8 @@ $zaltyx_plans = zaltyx_plans();
 			var price = Math.max( 0, parseFloat( input.value ) || 0 );
 			rows.forEach( function ( row ) {
 				var extra = parseFloat( row.getAttribute( 'data-extra' ) ) || 0;
-				var total = Math.round( price * ( 1 + extra / 100 ) );
-				row.querySelector( '.calc-total' ).textContent = 'Rs. ' + total.toLocaleString( 'en-PK' );
+				var total = price * ( 1 + extra / 100 );
+				row.querySelector( '.calc-total' ).textContent = total.toLocaleString( 'en-US', { style: 'currency', currency: 'USD' } );
 			} );
 		}
 		input.addEventListener( 'input', update );

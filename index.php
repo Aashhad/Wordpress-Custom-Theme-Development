@@ -52,7 +52,7 @@ $zaltyx_loc = zaltyx_location();
 					<a class="hero-product-tag" href="<?php echo esc_url( get_permalink( $zaltyx_hero_p ) ); ?>">
 						<span class="tag-label">Featured</span>
 						<strong><?php echo esc_html( get_the_title( $zaltyx_hero_p ) ); ?></strong>
-						<span class="tag-price"><?php echo esc_html( get_post_meta( $zaltyx_hero_p->ID, 'price', true ) ); ?> <b>›</b></span>
+						<span class="tag-price"><?php echo esc_html( zaltyx_price_text( $zaltyx_hero_p->ID ) ); ?> <b>›</b></span>
 					</a>
 				<?php endif; ?>
 
@@ -133,7 +133,7 @@ $zaltyx_loc = zaltyx_location();
 						</span>
 						<span class="fp-body">
 							<span class="fp-name"><?php the_title(); ?></span>
-							<span class="fp-price"><?php echo esc_html( get_post_meta( get_the_ID(), 'price', true ) ); ?></span>
+							<span class="fp-price"><?php echo esc_html( zaltyx_price_text( get_the_ID() ) ); ?></span>
 						</span>
 					</a>
 				<?php endwhile; ?>

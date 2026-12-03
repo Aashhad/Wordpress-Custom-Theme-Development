@@ -81,7 +81,7 @@ function zaltyx_product_meta_box_html( $post ) {
 	<?php else : ?>
 	<p>
 		<label for="zaltyx_price"><strong>Price</strong></label><br>
-		<input type="text" id="zaltyx_price" name="zaltyx_price" value="<?php echo esc_attr( $price ); ?>" placeholder="Rs. 3,500" style="width:100%">
+		<input type="text" id="zaltyx_price" name="zaltyx_price" value="<?php echo esc_attr( $price ); ?>" placeholder="$25" style="width:100%">
 	</p>
 	<?php endif; ?>
 	<p>
@@ -118,7 +118,7 @@ add_action( 'manage_product_posts_custom_column', function ( $col, $post_id ) {
 		return;
 	}
 	if ( 'price' === $col ) {
-		echo esc_html( get_post_meta( $post_id, 'price', true ) );
+		echo esc_html( zaltyx_price_text( $post_id ) );
 	}
 }, 10, 2 );
 
@@ -128,7 +128,23 @@ add_action( 'manage_product_posts_custom_column', function ( $col, $post_id ) {
  * ---------------------------------------------------------------------- */
 
 /**
- * "Rs. 6,500" → 6500.0
+ * 65 → "$65", 64.5 → "$64.50"
+ */
+function zaltyx_format_price( $amount ) {
+	$amount = (float) $amount;
+	return '$' . number_format( $amount, floor( $amount ) == $amount ? 0 : 2 );
+}
+
+/**
+ * A product's price as shown on the site, always in dollars.
+ */
+function zaltyx_price_text( $post_id ) {
+	$num = (float) get_post_meta( $post_id, 'price_num', true );
+	return $num > 0 ? zaltyx_format_price( $num ) : (string) get_post_meta( $post_id, 'price', true );
+}
+
+/**
+ * "$65" / "Rs. 6,500" → number
  */
 function zaltyx_price_number( $text ) {
 	$text = preg_replace( '/^\s*(rs\.?|pkr|\$)\s*/i', '', (string) $text );

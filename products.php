@@ -49,18 +49,18 @@ $zaltyx_types  = get_terms( array( 'taxonomy' => 'product_category', 'hide_empty
 $zaltyx_bounds = zaltyx_price_bounds();
 $zaltyx_page_url = get_permalink();
 $zaltyx_presets  = array(
-	array( 'Under Rs. 5,000', '', 5000 ),
-	array( 'Rs. 5,000 – 7,000', 5000, 7000 ),
-	array( 'Above Rs. 7,000', 7000, '' ),
+	array( 'Under $20', '', 20 ),
+	array( '$20 – $25', 20, 25 ),
+	array( 'Above $25', 25, '' ),
 );
 // Active filters, carried over into the pagination links.
 $zaltyx_active = array_filter( $zaltyx_filters, function ( $v ) { return '' !== $v; } );
 
 // Fallback demo items until real products are added in the dashboard.
 $zaltyx_demo = array(
-	array( 'title' => 'Men Casual Shoes', 'price' => 'Rs. 3,500', 'img' => 'https://placehold.co/500x350?text=Casual+Shoes' ),
-	array( 'title' => 'Men Sports Shoes', 'price' => 'Rs. 4,500', 'img' => 'https://placehold.co/500x350?text=Sports+Shoes' ),
-	array( 'title' => 'Men Formal Shoes', 'price' => 'Rs. 5,000', 'img' => 'https://placehold.co/500x350?text=Formal+Shoes' ),
+	array( 'title' => 'Men Casual Shoes', 'price' => '$13', 'img' => 'https://placehold.co/500x350?text=Casual+Shoes' ),
+	array( 'title' => 'Men Sports Shoes', 'price' => '$16', 'img' => 'https://placehold.co/500x350?text=Sports+Shoes' ),
+	array( 'title' => 'Men Formal Shoes', 'price' => '$18', 'img' => 'https://placehold.co/500x350?text=Formal+Shoes' ),
 );
 ?>
 <main class="site-main">
@@ -104,13 +104,13 @@ $zaltyx_demo = array(
 		</fieldset>
 
 		<fieldset class="filter-group filter-price">
-			<legend>Price range (Rs.)</legend>
+			<legend>Price range ($)</legend>
 			<div class="price-inputs">
 				<label for="f-min" class="screen-reader-text">Minimum price</label>
-				<input id="f-min" type="number" name="min" min="0" step="100" inputmode="numeric" value="<?php echo esc_attr( $zaltyx_filters['min'] ); ?>" placeholder="Min <?php echo esc_attr( number_format( $zaltyx_bounds['min'] ) ); ?>">
+				<input id="f-min" type="number" name="min" min="0" step="1" inputmode="numeric" value="<?php echo esc_attr( $zaltyx_filters['min'] ); ?>" placeholder="Min <?php echo esc_attr( number_format( $zaltyx_bounds['min'] ) ); ?>">
 				<span aria-hidden="true">–</span>
 				<label for="f-max" class="screen-reader-text">Maximum price</label>
-				<input id="f-max" type="number" name="max" min="0" step="100" inputmode="numeric" value="<?php echo esc_attr( $zaltyx_filters['max'] ); ?>" placeholder="Max <?php echo esc_attr( number_format( $zaltyx_bounds['max'] ) ); ?>">
+				<input id="f-max" type="number" name="max" min="0" step="1" inputmode="numeric" value="<?php echo esc_attr( $zaltyx_filters['max'] ); ?>" placeholder="Max <?php echo esc_attr( number_format( $zaltyx_bounds['max'] ) ); ?>">
 			</div>
 			<div class="price-presets">
 				<?php foreach ( $zaltyx_presets as $zaltyx_pr ) : ?>
@@ -142,7 +142,7 @@ $zaltyx_demo = array(
 			while ( $zaltyx_products->have_posts() ) :
 				$zaltyx_products->the_post();
 				$zaltyx_sizes = zaltyx_product_sizes( get_the_ID() );
-				$zaltyx_price = get_post_meta( get_the_ID(), 'price', true );
+				$zaltyx_price = zaltyx_price_text( get_the_ID() );
 				?>
 				<div class="product-card" data-product
 					data-id="<?php the_ID(); ?>"

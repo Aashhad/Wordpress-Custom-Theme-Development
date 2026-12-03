@@ -12,7 +12,7 @@ get_header();
 		the_post();
 		$zaltyx_id     = get_the_ID();
 		$zaltyx_sizes  = zaltyx_product_sizes( $zaltyx_id );
-		$zaltyx_price  = get_post_meta( $zaltyx_id, 'price', true );
+		$zaltyx_price  = zaltyx_price_text( $zaltyx_id );
 		$zaltyx_num    = (float) get_post_meta( $zaltyx_id, 'price_num', true );
 		$zaltyx_type   = has_term( 'formal', 'product_category' ) ? 'formal' : ( has_term( 'sneakers', 'product_category' ) ? 'sneakers' : '' );
 		$zaltyx_plans  = zaltyx_plans();
@@ -100,7 +100,7 @@ get_header();
 						<a class="pd-more-card" href="<?php the_permalink(); ?>">
 							<span class="pd-more-img"><?php the_post_thumbnail( 'medium_large', array( 'loading' => 'lazy' ) ); ?></span>
 							<span class="pd-more-name"><?php the_title(); ?></span>
-							<span class="pd-more-price"><?php echo esc_html( get_post_meta( get_the_ID(), 'price', true ) ); ?></span>
+							<span class="pd-more-price"><?php echo esc_html( zaltyx_price_text( get_the_ID() ) ); ?></span>
 						</a>
 					<?php endwhile; ?>
 					<?php wp_reset_postdata(); ?>

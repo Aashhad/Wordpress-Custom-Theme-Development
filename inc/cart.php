@@ -177,10 +177,10 @@ add_action( 'after_setup_theme', function () {
 	add_theme_support( 'woocommerce' );
 } );
 
-/* "Rs." instead of "₨" for Pakistani Rupees. */
-add_filter( 'woocommerce_currency_symbol', function ( $symbol, $currency ) {
-	return 'PKR' === $currency ? 'Rs.' : $symbol;
-}, 10, 2 );
+/* Store currency: US Dollars. */
+add_filter( 'woocommerce_currency', function () {
+	return 'USD';
+} );
 
 /* WooCommerce's own Shop page → our Products page. */
 add_action( 'template_redirect', function () {
@@ -197,7 +197,7 @@ function zx_sync_from_wc_price( $meta_id, $post_id, $meta_key, $meta_value ) {
 	if ( '_price' !== $meta_key || 'product' !== get_post_type( $post_id ) || '' === (string) $meta_value ) {
 		return;
 	}
-	$text = 'Rs. ' . number_format( (float) $meta_value );
+	$text = zaltyx_format_price( (float) $meta_value );
 	if ( get_post_meta( $post_id, 'price', true ) !== $text ) {
 		update_post_meta( $post_id, 'price', $text ); // Also updates price_num (inc/products.php).
 	}
